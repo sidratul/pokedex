@@ -1,46 +1,60 @@
+// src/app/pokemon-list.tsx
 import React from 'react';
 import Link from 'next/link';
-
-const dummyPokemonList = [
-  { id: 1, name: 'Bulbasaur', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png', types: ['Grass', 'Poison'] },
-  { id: 2, name: 'Ivysaur', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png', types: ['Grass', 'Poison'] },
-  { id: 3, name: 'Venusaur', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png', types: ['Grass', 'Poison'] },
-  { id: 4, name: 'Charmander', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png', types: ['Fire'] },
-  { id: 5, name: 'Charmeleon', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png', types: ['Fire'] },
-  { id: 6, name: 'Charizard', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png', types: ['Fire', 'Flying'] },
-  { id: 7, name: 'Squirtle', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png', types: ['Water'] },
-  { id: 8, name: 'Wartortle', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/8.png', types: ['Water'] },
-  { id: 9, name: 'Blastoise', image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png', types: ['Water'] },
-];
+import { dummyPokemonList } from '../data/pokemonData';
 
 const PokemonList = () => {
+  const getTypeColorClass = (type: string) => {
+    switch (type.toLowerCase()) {
+      case 'grass': return 'bg-green-500';
+      case 'poison': return 'bg-purple-500';
+      case 'fire': return 'bg-red-500';
+      case 'water': return 'bg-blue-500';
+      case 'flying': return 'bg-indigo-500';
+      case 'bug': return 'bg-lime-500';
+      default: return 'bg-gray-500';
+    }
+  };
+
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="text-4xl font-bold text-center mb-8">Pokémon List</h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {dummyPokemonList.map((pokemon) => (
-          <Link href={`/pokemon/${pokemon.id}`} key={pokemon.id}>
-            <div className="bg-white rounded-lg shadow-md p-4 flex flex-col items-center cursor-pointer hover:shadow-lg transition-shadow duration-200">
-              <img src={pokemon.image} alt={pokemon.name} className="w-32 h-32 object-contain mb-4" />
-              <h2 className="text-xl font-semibold capitalize">{pokemon.name}</h2>
-              <p className="text-gray-600">#{String(pokemon.id).padStart(3, '0')}</p>
-              <div className="flex space-x-2 mt-2">
-                {pokemon.types.map((type) => (
-                  <span key={type} className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    type === 'Grass' ? 'bg-green-200 text-green-800' :
-                    type === 'Poison' ? 'bg-purple-200 text-purple-800' :
-                    type === 'Fire' ? 'bg-red-200 text-red-800' :
-                    type === 'Water' ? 'bg-blue-200 text-blue-800' :
-                    type === 'Flying' ? 'bg-indigo-200 text-indigo-800' :
-                    'bg-gray-200 text-gray-800'
-                  }`}>
-                    {type}
-                  </span>
-                ))}
+    <div className="min-h-screen bg-gray-100">
+      <header className="bg-red-600 text-white p-4 shadow-md">
+        <div className="container mx-auto flex justify-between items-center">
+          <h1 className="text-3xl font-bold">Pokédex</h1>
+          {/* Add search bar or other header elements here if needed */}
+        </div>
+      </header>
+
+      <div className="container mx-auto p-4 mt-4">
+        <h2 className="text-4xl font-extrabold text-center text-gray-800 mb-8">Explore Pokémon</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+          {dummyPokemonList.map((pokemon) => (
+            <Link href={`/pokemon/${pokemon.id}`} key={pokemon.id}>
+              <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer">
+                <div className="relative h-40 bg-gray-50 flex items-center justify-center">
+                  <img src={pokemon.image} alt={pokemon.name} className="w-32 h-32 object-contain" />
+                  <span className="absolute top-2 right-3 text-gray-500 font-bold text-lg">#{String(pokemon.id).padStart(3, '0')}</span>
+                </div>
+                <div className="p-4 text-center">
+                  <h3 className="text-xl font-semibold capitalize text-gray-800 mb-2">{pokemon.name}</h3>
+                  <div className="flex justify-center space-x-2">
+                    {pokemon.types.map((type) => (
+                      <span key={type} className={`px-3 py-1 rounded-full text-sm font-medium text-white ${getTypeColorClass(type)}`}>
+                        {type}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-          </Link>
-        ))}
+            </Link>
+          ))}
+        </div>
+
+        <div className="text-center mt-10">
+          <button className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full text-lg shadow-lg transition-colors duration-300">
+            Load More Pokémon
+          </button>
+        </div>
       </div>
     </div>
   );
