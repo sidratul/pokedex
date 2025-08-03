@@ -44,20 +44,6 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
     }
   };
 
-  const getTypeColorClass = (type: string) => {
-    // switch (type) {
-    //   case 'grass': return 'bg-green-500';
-    //   case 'poison': return 'bg-purple-500';
-    //   case 'fire': return 'bg-red-500';
-    //   case 'water': return 'bg-blue-500';
-    //   case 'flying': return 'bg-indigo-500';
-    //   case 'bug': return 'bg-lime-500';
-    //   default: return 'bg-gray-500';
-    // }
-
-    return 'bg-gray-500'
-  };
-
   return (
     <div className="min-h-screen bg-gray-100 py-8">
       <header className="bg-red-600 text-white p-4 shadow-md mb-8">
@@ -115,7 +101,7 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
           {/* Pokemon Image Section */}
           <div className="flex-shrink-0 mb-6 lg:mb-0 bg-gray-50 rounded-lg p-4 flex items-center justify-center w-full lg:w-1/3 xl:w-1/4">
             <img
-              src={pokemon.image}
+              src={pokemon.sprites.other["official-artwork"].front_default}
               alt={pokemon.name}
               className="w-64 h-64 object-contain"
             />
@@ -131,14 +117,17 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
             </p>
 
             <div className="flex justify-center lg:justify-start space-x-3 mb-6">
-              {/* {pokemon.types.map((type) => (
-                // <PokeTypeLabel type={type.type}/>
-              ))} */}
+              {pokemon.types.map((type) => (
+                <PokeTypeLabel 
+                  key={type.type.name}
+                  type={type.type.name}
+                />
+              ))}
             </div>
 
-            <p className="text-gray-700 text-lg leading-relaxed mb-6">
+            {/* <p className="text-gray-700 text-lg leading-relaxed mb-6">
               {pokemon.description}
-            </p>
+            </p> */}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
               <div>
@@ -146,15 +135,15 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
                 <ul className="text-gray-700 text-lg space-y-2">
                   <li><span className="font-medium">Height:</span> {pokemon.height / 10} m</li>
                   <li><span className="font-medium">Weight:</span> {pokemon.weight / 10} kg</li>
-                  <li><span className="font-medium">Abilities:</span> {pokemon.abilities.join(', ')}</li>
+                  <li><span className="font-medium">Abilities:</span> {pokemon.abilities.map(a => a.ability.name).join(',')}</li>
                 </ul>
               </div>
 
               <div>
                 <h2 className="text-2xl font-semibold text-gray-800 mb-3">Stats</h2>
                 {pokemon.stats.map((stat) => (
-                  <div key={stat.name} className="flex items-center mb-2">
-                    <span className="w-28 font-medium text-lg text-gray-700">{formatStatName(stat.name)}:</span>
+                  <div key={stat.stat.name} className="flex items-center mb-2">
+                    <span className="w-28 font-medium text-lg text-gray-700">{formatStatName(stat.stat.name)}:</span>
                     <div className="flex-grow bg-gray-200 rounded-full h-4">
                       <div
                         className="bg-blue-500 h-4 rounded-full"

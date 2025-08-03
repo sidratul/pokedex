@@ -1,5 +1,5 @@
+import { PokemonDetail } from '@/containers/PokemonDetail';
 import React from 'react';
-import { PokemonDetail } from './PokemonDetail';
 
 export default async  function PokemonDetailPage({ params }: { params: { id: string } }) {
    const { id } = await params;

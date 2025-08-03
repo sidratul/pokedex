@@ -1,6 +1,6 @@
 import { PokemonDetailParams, PokemonListParams, PokemonListResponse } from "./pokemon.types";
 import * as api from "../api";
-import { PokemonDetailResponse } from "./pokemon-detail.type";
+import { PokemonDetailResponse } from "./pokemon-detail.types";
 
 const BASE_URL = "https://pokeapi.co/api/v2";
 
