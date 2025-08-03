@@ -57,9 +57,33 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
         </div>
       </header>
 
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-0 sm:px-4">
+        {/* Mobile Navigation Buttons (Top) */}
+        <div className="flex justify-between mb-4 md:hidden px-4">
+          {previousPokemon ? (
+            <Link href={`/pokemon/${previousPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              Prev
+            </Link>
+          ) : (
+            <div></div>
+          )}
+          {nextPokemon ? (
+            <Link href={`/pokemon/${nextPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+              Next
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </Link>
+          ) : (
+            <div></div>
+          )}
+        </div>
+
         <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 lg:p-10 flex flex-col lg:flex-row items-center lg:items-start lg:space-x-10 relative">
-          {/* Navigation Buttons */}
+          {/* Desktop Navigation Buttons (Sides) */}
           {previousPokemon && (
             <Link href={`/pokemon/${previousPokemon.id}`} className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -137,24 +161,27 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
           </div>
         </div>
 
-        {/* Mobile Navigation Buttons */}
-        <div className="flex justify-between mt-6 md:hidden">
-          {previousPokemon && (
+        {/* Mobile Navigation Buttons (Bottom) */}
+        <div className="flex justify-between mt-6 md:hidden px-4">
+          {previousPokemon ? (
             <Link href={`/pokemon/${previousPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
               Prev
             </Link>
+          ) : (
+            <div></div>
           )}
-          {!previousPokemon && <div></div>}
-          {nextPokemon && (
+          {nextPokemon ? (
             <Link href={`/pokemon/${nextPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               Next
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
+          ) : (
+            <div></div>
           )}
         </div>
       </div>
