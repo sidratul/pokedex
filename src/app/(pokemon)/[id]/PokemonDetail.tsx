@@ -1,17 +1,28 @@
-// src/app/pokemon-detail.tsx
+"use client";
+
 import React from 'react';
 import Link from 'next/link';
-import { dummyPokemonDetails } from '../data/pokemonData';
+import { getPokemonDetail } from '@/services/pokemon';
+import { PokeTypeLabel } from '@/components/PokeTypeLabel';
+
 
 interface PokemonDetailProps {
   pokemonId: number;
 }
 
-const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
-  const pokemon = dummyPokemonDetails.find((p) => p.id === pokemonId);
-  const currentIndex = dummyPokemonDetails.findIndex((p) => p.id === pokemonId);
-  const previousPokemon = currentIndex > 0 ? dummyPokemonDetails[currentIndex - 1] : null;
-  const nextPokemon = currentIndex < dummyPokemonDetails.length - 1 ? dummyPokemonDetails[currentIndex + 1] : null;
+export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
+  const { data: pokemon, error, isLoading } = getPokemonDetail({idOrName: pokemonId});
+
+  const previousPokemon = pokemonId+1;
+  const nextPokemon = pokemonId-1;
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto p-4 text-center text-red-500 text-2xl font-bold">
+        Loading
+      </div>
+    );
+  }
 
   if (!pokemon) {
     return (
@@ -34,15 +45,17 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
   };
 
   const getTypeColorClass = (type: string) => {
-    switch (type.toLowerCase()) {
-      case 'grass': return 'bg-green-500';
-      case 'poison': return 'bg-purple-500';
-      case 'fire': return 'bg-red-500';
-      case 'water': return 'bg-blue-500';
-      case 'flying': return 'bg-indigo-500';
-      case 'bug': return 'bg-lime-500';
-      default: return 'bg-gray-500';
-    }
+    // switch (type) {
+    //   case 'grass': return 'bg-green-500';
+    //   case 'poison': return 'bg-purple-500';
+    //   case 'fire': return 'bg-red-500';
+    //   case 'water': return 'bg-blue-500';
+    //   case 'flying': return 'bg-indigo-500';
+    //   case 'bug': return 'bg-lime-500';
+    //   default: return 'bg-gray-500';
+    // }
+
+    return 'bg-gray-500'
   };
 
   return (
@@ -61,7 +74,7 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
         {/* Mobile Navigation Buttons (Top) */}
         <div className="flex justify-between mb-4 md:hidden px-4">
           {previousPokemon ? (
-            <Link href={`/pokemon/${previousPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+            <Link href={`/${previousPokemon}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
@@ -71,7 +84,7 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
             <div></div>
           )}
           {nextPokemon ? (
-            <Link href={`/pokemon/${nextPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+            <Link href={`/${nextPokemon}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               Next
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -85,14 +98,14 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
         <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 lg:p-10 flex flex-col lg:flex-row items-center lg:items-start lg:space-x-10 relative">
           {/* Desktop Navigation Buttons (Sides) */}
           {previousPokemon && (
-            <Link href={`/pokemon/${previousPokemon.id}`} className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
+            <Link href={`/${previousPokemon.id}`} className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </Link>
           )}
           {nextPokemon && (
-            <Link href={`/pokemon/${nextPokemon.id}`} className="absolute right-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
+            <Link href={`/${nextPokemon.id}`} className="absolute right-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -118,14 +131,9 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
             </p>
 
             <div className="flex justify-center lg:justify-start space-x-3 mb-6">
-              {pokemon.types.map((type) => (
-                <span
-                  key={type}
-                  className={`px-4 py-1 rounded-full text-lg font-semibold text-white ${getTypeColorClass(type)}`}
-                >
-                  {type}
-                </span>
-              ))}
+              {/* {pokemon.types.map((type) => (
+                // <PokeTypeLabel type={type.type}/>
+              ))} */}
             </div>
 
             <p className="text-gray-700 text-lg leading-relaxed mb-6">
@@ -164,7 +172,7 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
         {/* Mobile Navigation Buttons (Bottom) */}
         <div className="flex justify-between mt-6 md:hidden px-4">
           {previousPokemon ? (
-            <Link href={`/pokemon/${previousPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+            <Link href={`/${previousPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
@@ -174,7 +182,7 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
             <div></div>
           )}
           {nextPokemon ? (
-            <Link href={`/pokemon/${nextPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+            <Link href={`/${nextPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               Next
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -188,5 +196,3 @@ const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
     </div>
   );
 };
-
-export default PokemonDetail;

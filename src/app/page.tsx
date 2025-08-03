@@ -1,4 +1,4 @@
-import PokemonList from './pokemon-list';
+import PokemonList from './(pokemon)/page';
 
 export default function Home() {
   return (
