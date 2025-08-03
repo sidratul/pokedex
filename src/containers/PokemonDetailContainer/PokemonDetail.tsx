@@ -42,6 +42,8 @@ export const PokemonDetail = () => {
   return (
     <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 lg:p-10 flex flex-col lg:flex-row items-center lg:items-start lg:space-x-10 relative">
       <DetailNavigation/>
+
+      {/* TODO: create as component */}
       <div className="flex-shrink-0 mb-6 lg:mb-0 bg-gray-50 rounded-lg p-4 flex items-center justify-center w-full lg:w-1/3 xl:w-1/4">
         <img
           src={pokemon.pokemon_v2_pokemonsprites[0].sprites.other['official-artwork'].front_default}
@@ -72,6 +74,8 @@ export const PokemonDetail = () => {
         </p> */}
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+          {/* TODO: create as component */}
+
           <div>
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">Profile</h2>
             <ul className="text-gray-700 text-lg space-y-2">
@@ -81,6 +85,8 @@ export const PokemonDetail = () => {
             </ul>
           </div>
 
+
+          {/* TODO: create as component */}
           <div>
             <h2 className="text-2xl font-semibold text-gray-800 mb-3">Stats</h2>
             {pokemon.pokemon_v2_pokemonstats.map((stat) => (
