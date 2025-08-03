@@ -11,12 +11,10 @@ interface PokemonDetailProps {
 }
 
 export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
-  const { data: pokemon, error, isLoading } = getPokemonDetail({idOrName: pokemonId});
+  const { data, loading } = getPokemonDetail(pokemonId);
 
-  const previousPokemon = pokemonId+1;
-  const nextPokemon = pokemonId-1;
 
-  if (isLoading) {
+  if (loading) {
     return (
       <div className="container mx-auto p-4 text-center text-red-500 text-2xl font-bold">
         Loading
@@ -24,13 +22,17 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
     );
   }
 
-  if (!pokemon) {
+  if (!data) {
     return (
       <div className="container mx-auto p-4 text-center text-red-500 text-2xl font-bold">
         Pokémon not found!
       </div>
     );
   }
+  
+  const pokemon = data?.pokemon_v2_pokemon_by_pk;
+  const previousPokemon = pokemonId-1;
+  const nextPokemon = pokemonId+1;
 
   const formatStatName = (name: string) => {
     switch (name) {
@@ -82,16 +84,15 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
         </div>
 
         <div className="bg-white rounded-xl shadow-lg p-6 md:p-8 lg:p-10 flex flex-col lg:flex-row items-center lg:items-start lg:space-x-10 relative">
-          {/* Desktop Navigation Buttons (Sides) */}
-          {previousPokemon && (
-            <Link href={`/${previousPokemon.id}`} className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
+          {(previousPokemon > 0) && (
+            <Link href={`/${previousPokemon}`} className="absolute left-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </Link>
           )}
           {nextPokemon && (
-            <Link href={`/${nextPokemon.id}`} className="absolute right-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
+            <Link href={`/${nextPokemon}`} className="absolute right-4 top-1/2 -translate-y-1/2 bg-gray-200 p-3 rounded-full shadow-md hover:bg-gray-300 transition-colors duration-200 hidden md:block">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
@@ -101,7 +102,7 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
           {/* Pokemon Image Section */}
           <div className="flex-shrink-0 mb-6 lg:mb-0 bg-gray-50 rounded-lg p-4 flex items-center justify-center w-full lg:w-1/3 xl:w-1/4">
             <img
-              src={pokemon.sprites.other["official-artwork"].front_default}
+              src={pokemon.pokemon_v2_pokemonsprites[0].sprites.other['official-artwork'].front_default}
               alt={pokemon.name}
               className="w-64 h-64 object-contain"
             />
@@ -117,10 +118,10 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
             </p>
 
             <div className="flex justify-center lg:justify-start space-x-3 mb-6">
-              {pokemon.types.map((type) => (
+              {pokemon.pokemon_v2_pokemontypes.map((type) => (
                 <PokeTypeLabel 
-                  key={type.type.name}
-                  type={type.type.name}
+                  key={type.pokemon_v2_type.name}
+                  type={type.pokemon_v2_type.name}
                 />
               ))}
             </div>
@@ -135,15 +136,15 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
                 <ul className="text-gray-700 text-lg space-y-2">
                   <li><span className="font-medium">Height:</span> {pokemon.height / 10} m</li>
                   <li><span className="font-medium">Weight:</span> {pokemon.weight / 10} kg</li>
-                  <li><span className="font-medium">Abilities:</span> {pokemon.abilities.map(a => a.ability.name).join(',')}</li>
+                  <li><span className="font-medium">Abilities:</span> {pokemon.pokemon_v2_pokemonabilities.map(a => a.pokemon_v2_ability.name).join(',')}</li>
                 </ul>
               </div>
 
               <div>
                 <h2 className="text-2xl font-semibold text-gray-800 mb-3">Stats</h2>
-                {pokemon.stats.map((stat) => (
-                  <div key={stat.stat.name} className="flex items-center mb-2">
-                    <span className="w-28 font-medium text-lg text-gray-700">{formatStatName(stat.stat.name)}:</span>
+                {pokemon.pokemon_v2_pokemonstats.map((stat) => (
+                  <div key={stat.pokemon_v2_stat.name} className="flex items-center mb-2">
+                    <span className="w-28 font-medium text-lg text-gray-700">{formatStatName(stat.pokemon_v2_stat.name)}:</span>
                     <div className="flex-grow bg-gray-200 rounded-full h-4">
                       <div
                         className="bg-blue-500 h-4 rounded-full"
@@ -160,8 +161,8 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
 
         {/* Mobile Navigation Buttons (Bottom) */}
         <div className="flex justify-between mt-6 md:hidden px-4">
-          {previousPokemon ? (
-            <Link href={`/${previousPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+          {previousPokemon > 0 ? (
+            <Link href={`/${previousPokemon}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
@@ -171,7 +172,7 @@ export const PokemonDetail = ({ pokemonId }: PokemonDetailProps) => {
             <div></div>
           )}
           {nextPokemon ? (
-            <Link href={`/${nextPokemon.id}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
+            <Link href={`/${nextPokemon}`} className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full flex items-center">
               Next
               <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

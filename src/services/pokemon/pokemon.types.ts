@@ -6,8 +6,29 @@ export interface PokemonListParams {
 export interface PokemonV2 {
   id: number
   name: string
+  height: number
+  weight: number
   pokemon_v2_pokemonsprites: Pokemonsprite[]
   pokemon_v2_pokemontypes: Pokemontype[]
+  pokemon_v2_pokemonabilities: PokemonV2Pokemonability[]
+  pokemon_v2_pokemonstats: PokemonV2Pokemonstat[]
+}
+
+export interface PokemonV2Pokemonability {
+  pokemon_v2_ability: PokemonV2Ability
+}
+
+export interface PokemonV2Ability {
+  name: string
+}
+
+export interface PokemonV2Pokemonstat {
+  base_stat: number
+  pokemon_v2_stat: PokemonV2Stat
+}
+
+export interface PokemonV2Stat {
+  name: string
 }
 
 export interface Pokemonsprite {
@@ -37,48 +58,4 @@ export interface TypeDetail {
 
 export interface PokemonDetailParams {
   idOrName: string | number;
-}
-
-export interface PokemonType {
-  slot: number;
-  type: {
-    name: string;
-    url: string;
-  };
-}
-
-export interface PokemonAbility {
-  ability: {
-    name: string;
-    url: string;
-  };
-  is_hidden: boolean;
-  slot: number;
-}
-
-export interface PokemonStat {
-  base_stat: number;
-  effort: number;
-  stat: {
-    name: string;
-    url: string;
-  };
-}
-
-export interface PokemonMove {
-  move: {
-    name: string;
-    url: string;
-  };
-  version_group_details: Array<{
-    level_learned_at: number;
-    move_learn_method: {
-      name: string;
-      url: string;
-    };
-    version_group: {
-      name: string;
-      url: string;
-    };
-  }>;
 }

@@ -1,11 +1,7 @@
 'use client'
 
-import { PokemonDetailParams, PokemonListParams, PokemonListResponse, PokemonV2 } from "./pokemon.types";
-import * as api from "../api";
-import { PokemonDetailResponse } from "./pokemon-detail.types";
+import { PokemonListParams, PokemonV2 } from "./pokemon.types";
 import { gql, useQuery as UseQuery } from "@apollo/client"
-
-const BASE_URL = "https://pokeapi.co/api/v2";
 
 const POKEMON_LIST = gql`
   query getPokemons($limit: Int!, $offset: Int!){
@@ -26,13 +22,48 @@ const POKEMON_LIST = gql`
 `;
 
 
-
 export function getPokemonList(params: PokemonListParams) {
    return UseQuery<{pokemon_v2_pokemon : PokemonV2[]}, PokemonListParams>(POKEMON_LIST, {
     variables: params
    })
 }
 
-export function getPokemonDetail(params?: PokemonDetailParams) {
-  return api.getSwr<PokemonDetailResponse>(`${BASE_URL}/pokemon/${params?.idOrName}`);
+const POKEMON_DETAIL = gql`
+  query getPokemonDetails($id: Int!) {
+  pokemon_v2_pokemon_by_pk(id: $id) {
+    id
+    name
+    height
+    weight
+    pokemon_v2_pokemonsprites {
+      sprites
+    }
+    pokemon_v2_pokemontypes {
+      pokemon_v2_type {
+        id
+        name
+      }
+    }
+    pokemon_v2_pokemonabilities {
+      pokemon_v2_ability {
+        name
+      }
+    }
+    pokemon_v2_pokemonstats {
+      base_stat
+      pokemon_v2_stat {
+        name
+      }
+    }
+  }
+}
+`;
+
+
+export function getPokemonDetail(id: number) {
+   return UseQuery<{pokemon_v2_pokemon_by_pk : PokemonV2}, {id: number}>(POKEMON_DETAIL, {
+    variables: {
+      id,
+    }
+   })
 }
