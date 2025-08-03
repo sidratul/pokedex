@@ -1,12 +1,12 @@
-import { PokemonDetail } from '@/containers/PokemonDetail';
 import React from 'react';
+import { PokemonDetailContainer } from '@/containers/PokemonDetailContainer';
 
 export default async  function PokemonDetailPage({ params }: { params: { id: string } }) {
    const { id } = await params;
 
   return (
     <main>
-      <PokemonDetail pokemonId={Number(id)} />
+      <PokemonDetailContainer pokemonId={Number(id)} />
     </main>
   );
 }
