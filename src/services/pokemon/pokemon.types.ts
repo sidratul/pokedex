@@ -3,16 +3,36 @@ export interface PokemonListParams {
   limit: number;
 }
 
-export interface PokemonListItem {
-  name: string;
-  url: string;
+export interface PokemonV2 {
+  id: number
+  name: string
+  pokemon_v2_pokemonsprites: Pokemonsprite[]
+  pokemon_v2_pokemontypes: Pokemontype[]
 }
 
-export interface PokemonListResponse {
-  count: number;
-  next: string | null;
-  previous: string | null;
-  results: PokemonListItem[];
+export interface Pokemonsprite {
+  sprites: Sprites
+}
+
+export interface Sprites {
+  other: Other
+}
+
+export interface Other {
+  "official-artwork": OfficialArtwork
+}
+export interface OfficialArtwork {
+  front_shiny: string
+  front_default: string
+}
+
+export interface Pokemontype {
+  pokemon_v2_type: TypeDetail
+}
+
+export interface TypeDetail {
+  name: string
+  id: number
 }
 
 export interface PokemonDetailParams {
